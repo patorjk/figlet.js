@@ -113,7 +113,7 @@
     "prettier": "^3.9.5",
     "typescript": "^5.9.2",
     "vite": "^8.1.4",
-    "vite-plugin-dts": "^4.5.4",
+    "vite-plugin-dts": "^5.1.2",
     "vitest": "^4.1.10"
   },
   "engines": {
