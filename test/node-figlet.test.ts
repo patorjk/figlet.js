@@ -60,6 +60,24 @@ describe('node-figlet', () => {
       expect(actual).toBe(expected);
     });
 
+    it('should parse a font whose data starts with a UTF-8 BOM', () => {
+      const data = fs.readFileSync(
+        path.join(__dirname, "../fonts/Standard.flf"),
+        "utf8"
+      );
+      const font = figlet.parseFont("StandardBomFontName", "\uFEFF" + data);
+
+      expect(font.hardBlank).toBe('$');
+
+      const actual = figlet.textSync("FIGlet\nFONTS", {
+        font: "StandardBomFontName",
+        verticalLayout: "fitted",
+      });
+
+      const expected = readExpected('standard');
+      expect(actual).toBe(expected);
+    });
+
     it('should render smart punctuation with standard font', () => {
       const actual = figlet.textSync("• “Hi” – ‘ok’ — €5…", {
         font: "Standard",
