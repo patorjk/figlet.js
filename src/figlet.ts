@@ -1354,7 +1354,12 @@ const figlet: FigletModule = (() => {
       return figFonts[fontName].options;
     }
 
-    data = data.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    // Font files saved with a UTF-8 BOM would otherwise shift the header
+    // signature by one character and make the hard blank read as "a".
+    data = data
+      .replace(/^\uFEFF/, "")
+      .replace(/\r\n/g, "\n")
+      .replace(/\r/g, "\n");
     const font = new FigletFont();
 
     const lines = data.split("\n");
