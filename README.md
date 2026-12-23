@@ -428,6 +428,7 @@ Thanks goes to these people: ([emoji key](https://allcontributors.org/docs/en/em
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/timhudson"><img src="https://avatars.githubusercontent.com/u/122594?v=4&size=100" width="100px" height="100px" alt="Tim Hudson"/><br /><sub><b>Tim Hudson</b></sub></a><br /><a href="#code-timhudson" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Lev-Shapiro"><img src="https://avatars.githubusercontent.com/u/96536068?v=4&size=100" width="100px" height="100px" alt="Lev-Shapiro"/><br /><sub><b>Lev-Shapiro</b></sub></a><br /><a href="#code-Lev-Shapiro" title="Code">💻</a> <a href="#example-Lev-Shapiro" title="Examples">💡</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://joshetn.dev"><img src="https://avatars.githubusercontent.com/u/132657029?v=4&size=100" width="100px" height="100px" alt="Kkermit."/><br /><sub><b>Kkermit.</b></sub></a><br /><a href="#code-Kkkermit" title="Code">💻</a> <a href="#test-Kkkermit" title="Tests">⚠️</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/waw666waw666"><img src="https://avatars.githubusercontent.com/u/184799977?v=4&size=100" width="100px" height="100px" alt="W"/><br /><sub><b>W</b></sub></a><br /><a href="#code-waw666waw666" title="Code">💻</a> <a href="#test-waw666waw666" title="Tests">⚠️</a></td>
     </tr>
   </tbody>
 </table>
