@@ -100,11 +100,13 @@
     "smoke-test-dist": "node utils/smoke-test-dist.js",
     "commonJSFixes": "node utils/copy-cjs-types.js",
     "type-check": "tsc --noEmit",
+    "check-types": "attw --pack . --ignore-rules no-resolution",
     "clean": "rm -rf dist",
-    "prepublishOnly": "npm run clean && npm run build",
+    "prepublishOnly": "npm run clean && npm run build && npm run check-types",
     "prepare": "husky install"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
     "@microsoft/api-extractor": "^7.61.2",
     "@types/node": "^24.2.0",
     "@vitest/ui": "^4.1.10",
