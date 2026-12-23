@@ -5,6 +5,7 @@
   the built files are actually loaded. Run after every build.
 */
 import assert from 'assert';
+import { existsSync } from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
 import { fileURLToPath, pathToFileURL } from 'url';
@@ -14,6 +15,23 @@ const distDir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '../dist',
 );
+
+// Check the ESM declaration targets advertised to TypeScript consumers.
+const { exports: packageExports } = require('../package.json');
+const rootExport = packageExports['.'];
+for (const entry of [
+  rootExport,
+  rootExport.node,
+  rootExport.browser,
+  packageExports['./node'],
+  packageExports['./browser'],
+]) {
+  const declaration = entry.import.types;
+  assert.ok(
+    existsSync(path.resolve(distDir, '..', declaration)),
+    `Missing ESM declaration: ${declaration}`,
+  );
+}
 
 // CommonJS build: requiring it must not throw, and font path resolution
 // must work so a default-font render succeeds.

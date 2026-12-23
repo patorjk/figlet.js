@@ -7,12 +7,10 @@ export default defineConfig({
     // Generate ES module type declarations
     dts({
       include: ["src"],
-      outDir: "dist/types/esm",
+      outDirs: "dist/types/esm",
       tsconfigPath: "tsconfig.json",
-      insertTypesEntry: true,
-      rollupTypes: true,
-      pathsToAliases: true
-
+      bundleTypes: true,
+      pathsToAliases: true,
     }),
   ],
   build: {
