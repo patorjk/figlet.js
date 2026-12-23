@@ -105,6 +105,7 @@
     "prepare": "husky install"
   },
   "devDependencies": {
+    "@microsoft/api-extractor": "^7.61.2",
     "@types/node": "^24.2.0",
     "@vitest/ui": "^4.1.10",
     "async": "~3.2.4",
