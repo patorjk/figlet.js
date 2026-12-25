@@ -201,6 +201,28 @@ describe('node-figlet', () => {
       expect(actual.length).toBeGreaterThan(0);
     });
 
+    it('should not wrap text that exactly fits the width', () => {
+      // "Figlet" in Standard renders 27 columns wide, so a width of 27
+      // must keep it on one block instead of wrapping the last character.
+      const unwrapped = figlet.textSync("Figlet", { font: "Standard" });
+      expect(getMaxWidth(unwrapped)).toBe(27);
+      expect(figlet.textSync("Figlet", { font: "Standard", width: 27 }))
+        .toBe(unwrapped);
+      expect(figlet.textSync("Figlet", {
+        font: "Standard",
+        width: 27,
+        whitespaceBreak: true,
+      })).toBe(unwrapped);
+      // Same for multi-word text whose rendered width is exactly the limit.
+      const words = figlet.textSync("Hello From", { font: "Standard" });
+      const exactWidth = getMaxWidth(words);
+      expect(figlet.textSync("Hello From", {
+        font: "Standard",
+        width: exactWidth,
+        whitespaceBreak: true,
+      })).toBe(words);
+    });
+
     it('should terminate for multi-word input when width is smaller than a character', async () => {
       const actual = await figlet.text("hi there world", {
         font: "Standard",

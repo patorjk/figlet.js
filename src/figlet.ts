@@ -906,7 +906,7 @@ const figlet: FigletModule = (() => {
             );
             maxWidth = figLinesWidth(textFigLine);
           }
-          if (maxWidth >= opts.width && charIndex > 0) {
+          if (maxWidth > opts.width && charIndex > 0) {
             if (opts.whitespaceBreak) {
               outputFigText = joinFigArray(figWords.slice(0, -1), height, opts);
               if (figWords.length > 1) {
@@ -930,7 +930,7 @@ const figlet: FigletModule = (() => {
             while (true) {
               textFigLine = joinFigArray(nextFigChars.chars, height, opts);
               maxWidth = figLinesWidth(textFigLine);
-              if (maxWidth >= opts.width) {
+              if (maxWidth > opts.width) {
                 tmpBreak = breakWord(nextFigChars.chars, height, opts);
                 nextFigChars = { chars: tmpBreak.chars }; // TODO: does overlap actually need to be apart of FigCharsWithOverlap type?
                 outputFigLines.push(tmpBreak.outputFigText);
