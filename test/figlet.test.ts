@@ -468,4 +468,48 @@ describe('figlet', () => {
       expect(trimmed(output)).toEqual(['A  B', 'A  B', 'A  B']);
     });
   });
+
+  describe('horizontal smushing rule 4 (opposite pairs)', () => {
+
+    // Minimal 1-line font where every required character renders as itself.
+    // Layout value 8 enables horizontal rule 4 only (not rule 1, equal
+    // characters), so identical brackets must not be smushed by rule 4.
+    const buildRule4Font = (): string => {
+      const required: number[] = [];
+      for (let i = 32; i <= 126; i++) required.push(i);
+      required.push(196, 214, 220, 228, 246, 252, 223);
+
+      let out = 'flf2a$ 1 1 2 8 1 0 8 0\n';
+      out += 'rule 4 test font\n';
+      for (const code of required) {
+        out += `${String.fromCodePoint(code)}@\n`;
+      }
+      return out;
+    };
+
+    beforeEach(() => {
+      figlet.parseFont('Rule4Test' as any, buildRule4Font());
+    });
+
+    it.each(['[]', '][', '{}', '}{', '()', ')('])(
+      'smushes the opposite pair %s into a vertical bar',
+      (pair) => {
+        expect(figlet.textSync(pair, { font: 'Rule4Test' as any })).toBe('|');
+      },
+    );
+
+    it.each(['[[', ']]', '{{', '}}', '((', '))'])(
+      'does not smush the identical pair %s',
+      (pair) => {
+        expect(figlet.textSync(pair, { font: 'Rule4Test' as any })).toBe(pair);
+      },
+    );
+
+    it.each(['[}', ']{', '{)', '}['])(
+      'does not smush brackets from different pairs: %s',
+      (pair) => {
+        expect(figlet.textSync(pair, { font: 'Rule4Test' as any })).toBe(pair);
+      },
+    );
+  });
 });
