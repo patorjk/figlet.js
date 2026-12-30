@@ -439,6 +439,7 @@ Thanks goes to these people: ([emoji key](https://allcontributors.org/docs/en/em
 
 ## Release History
 
+- 2026.12.29 v1.13.3 Fixed text being dropped when using `width` with `whitespaceBreak` and the text ends with a character the font doesn't have (https://github.com/patorjk/figlet.js/pull/196), thanks to @AurkoDatta. Fixed horizontal smushing rule 4 so identical brackets such as `((` are no longer merged into `|` (https://github.com/patorjk/figlet.js/pull/199), thanks to @abdullahtools90-hub
 - 2026.12.23 v1.13.2 Restored the ESM TypeScript declarations that were missing in v1.13.1 (https://github.com/patorjk/figlet.js/pull/194), thanks to @cxi09l
 - 2026.12.21 v1.13.1 Fixed parsing of FIGfonts that start with a UTF-8 BOM (https://github.com/patorjk/figlet.js/pull/191), thanks to @waw666waw666
 - 2026.11.21 v1.13.0 Added nine "smart punctuation" characters to the Standard, Slant, Small and Big fonts: ‘ ’ “ ” – — … • € (https://github.com/patorjk/figlet.js/pull/185) thanks to @Kkkermit, Removed BOM character from Font Font (https://github.com/patorjk/figlet.js/pull/186)
