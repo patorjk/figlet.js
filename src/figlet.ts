@@ -850,7 +850,11 @@ const figlet: FigletModule = (() => {
 
     // iterate code points rather than UTF-16 code units so characters outside
     // the Basic Multilingual Plane (BMP), ex: emojis, aren't split into surrogate halves
-    const txtChars = [...txt];
+    // characters the font can't draw are left out, so the last one in the list
+    // always gets to finish the last line when breaking on whitespace
+    const txtChars = [...txt].filter(
+      (c) => figChars[c.codePointAt(0) as number] ?? figChars[0],
+    );
     if (opts.printDirection === 1) {
       txtChars.reverse();
     }

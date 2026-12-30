@@ -211,6 +211,29 @@ describe('node-figlet', () => {
       expect(typeof actual).toBe("string");
       expect(actual.length).toBeGreaterThan(0);
     });
+
+    it('should keep the text when it ends with a character the font does not have', () => {
+      const options = { font: "Standard", width: 80, whitespaceBreak: true };
+      const expected = figlet.textSync("Hello World", options);
+
+      expect(figlet.textSync("Hello World\u{1F600}", options)).toBe(expected);
+      expect(figlet.textSync("Hello World \u{1F600}", options).replace(/ +$/gm, ""))
+        .toBe(expected.replace(/ +$/gm, ""));
+    });
+
+    it('should break a long word that ends with a character the font does not have', () => {
+      const options = { font: "Standard", width: 30, whitespaceBreak: true };
+
+      expect(figlet.textSync("LongLongLong\u{1F600}", options))
+        .toBe(figlet.textSync("LongLongLong", options));
+    });
+
+    it('should keep right-to-left text when it starts with a character the font does not have', () => {
+      const options = { font: "Ivrit", width: 80, whitespaceBreak: true };
+
+      expect(figlet.textSync("\u{1F600}one two", options))
+        .toBe(figlet.textSync("one two", options));
+    });
   });
 
 
