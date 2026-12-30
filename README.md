@@ -192,7 +192,7 @@ A string value that indicates the vertical layout to use. 5 possible values for 
 Type: `Number`
 Default value: `undefined`
 
-This option allows you to limit the width of the output. For example, if you want your output to be a max of 80 characters wide, you would set this option to 80. [Example](https://github.com/patorjk/figlet.js/blob/master/examples/front-end/index.htm)
+This option sets the screen width the output is formatted for, matching the original FIGlet program. Lines are wrapped so that they stay under this width. For example, if your terminal is 80 characters wide, you would set this option to 80. [Example](https://github.com/patorjk/figlet.js/blob/master/examples/front-end/index.htm)
 
 #### whitespaceBreak
 
