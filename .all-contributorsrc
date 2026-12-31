@@ -192,6 +192,16 @@
         "code",
         "test"
       ]
+    },
+    {
+      "login": "AurkoDatta",
+      "name": "Aurko Datta",
+      "avatar_url": "https://avatars.githubusercontent.com/u/148306612?v=4",
+      "profile": "http://aurkodatta.com",
+      "contributions": [
+        "code",
+        "test"
+      ]
     }
   ]
 }
