@@ -336,6 +336,18 @@ describe('node-figlet', () => {
       expect(figlet.loadedFonts()).not.toContain("ZeroHeightFont");
     });
 
+    it('should reject a code-tagged character with missing rows', () => {
+      const data = fs.readFileSync(
+        path.join(__dirname, "../fonts/Standard.flf"),
+        "utf8"
+      );
+      // A code-tagged character must have `height` rows; this one has one.
+      expect(() =>
+        figlet.parseFont("TruncatedCharFont", data.trimEnd() + "\n8364\n  $$@\n"),
+      ).toThrow("missing");
+      expect(figlet.loadedFonts()).not.toContain("TruncatedCharFont");
+    });
+
     it('should reject a font header with a negative comment-line count', () => {
       expect(() =>
         figlet.parseFont("NegCommentFont", "flf2a$ 8 6 8 -1 -3\n"),
