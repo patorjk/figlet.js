@@ -1496,6 +1496,13 @@ const figlet: FigletModule = (() => {
         throw new Error(`Error parsing data. ${msg}`);
       }
 
+      if (lines.length < opts.height) {
+        throw new Error(
+          `Error parsing data. Character ${parsedNum} is missing rows: ` +
+            `expected ${opts.height}, found ${lines.length}.`,
+        );
+      }
+
       font[parsedNum] = lines.splice(0, opts.height);
 
       // Remove end sub-chars
