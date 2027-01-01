@@ -420,7 +420,11 @@ const figlet: FigletModule = (() => {
         ) {
           return "end";
         } else {
-          if (vRule5_Smush(ch1, ch2)) {
+          if (
+            opts.fittingRules &&
+            opts.fittingRules.vRule5 &&
+            vRule5_Smush(ch1, ch2)
+          ) {
             endSmush = endSmush || false;
             continue;
           } // rule 5 allow for "super" smushing, but only if we're not already ending this smush
