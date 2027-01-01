@@ -512,4 +512,55 @@ describe('figlet', () => {
       },
     );
   });
+
+  describe('vertical smushing rule 5 (supersmushing)', () => {
+    const buildVerticalFont = (layout: number, height: number): string => {
+      const required: number[] = [];
+      for (let i = 32; i <= 126; i++) required.push(i);
+      required.push(196, 214, 220, 228, 246, 252, 223);
+
+      let out = `flf2a$ ${height} ${height} 2 -1 1 0 ${layout} 0\n`;
+      out += 'vertical smushing test font\n';
+      for (const code of required) {
+        for (let row = 0; row < height; row++) {
+          out += `${String.fromCodePoint(code)}${row === height - 1 ? '@@\n' : '@\n'}`;
+        }
+      }
+      return out;
+    };
+
+    const render = (layout: number, height: number, input: string): string => {
+      const font = 'VerticalRuleTest' + layout + 'H' + height;
+      figlet.parseFont(font, buildVerticalFont(layout, height));
+      return figlet.textSync(input, { font });
+    };
+
+    // Vertical smushing is bit 16384; rules 1, 2 and 5 use 256, 512 and 4096.
+    it.each([
+      ['rule 2 only, two bars', 16896, '|\n|', '|\n|'],
+      ['rule 2 only, three bars', 16896, '|\n|\n|', '|\n|\n|'],
+      ['rule 2, underscore then bar', 16896, '_\n|', '|'],
+      ['rule 2, bar then underscore', 16896, '|\n_', '|'],
+      ['rule 2, ordinary unequal glyphs', 16896, 'A\nB', 'A\nB'],
+      ['rule 1 only', 16640, '|\n|', '|'],
+      ['rule 5 only', 20480, '|\n|', '|'],
+      ['full', 0, '|\n|', '|\n|'],
+      ['fitted', 8192, '|\n|', '|\n|'],
+      ['universal', 16384, '|\n|', '|'],
+    ] as const)('one-row glyphs: %s', (_name, layout, input, expected) => {
+      expect(render(layout, 1, input)).toBe(expected);
+    });
+
+    it.each([
+      ['rule 2 only, no overlap', 16896, '|\n|', '|\n|\n|\n|\n|\n|'],
+      ['rule 1 only, one overlap', 16640, '|\n|', '|\n|\n|\n|\n|'],
+      ['rule 5 only, supersmush', 20480, '|\n|', '|\n|\n|'],
+      ['rules 1 and 5, supersmush', 20736, '|\n|', '|\n|\n|'],
+      ['full, no overlap', 0, '|\n|', '|\n|\n|\n|\n|\n|'],
+      ['fitted, no overlap', 8192, '|\n|', '|\n|\n|\n|\n|\n|'],
+      ['rule 2, one legal overlap', 16896, '_\n|', '_\n_\n|\n|\n|'],
+    ] as const)('three-row glyphs: %s', (_name, layout, input, expected) => {
+      expect(render(layout, 3, input)).toBe(expected);
+    });
+  });
 });
