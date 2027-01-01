@@ -820,6 +820,7 @@ const figlet: FigletModule = (() => {
     txt: string,
     figChars: FigletFont,
     opts: InternalOptions,
+    preserveFilteredEmptyLine: boolean,
   ): string[][] {
     let charIndex,
       figChar: string[],
@@ -989,8 +990,12 @@ const figlet: FigletModule = (() => {
         }
       });
     }
-    // special case where the line is just an empty line
-    if (txt === "" && outputFigLines.length === 0) {
+    // Preserve explicit blank lines, including lines with only unsupported
+    // characters in multiline text, without changing standalone unknown text.
+    if (
+      (txt === "" || (preserveFilteredEmptyLine && txtChars.length === 0)) &&
+      outputFigLines.length === 0
+    ) {
       outputFigLines.push(new Array(height).fill(""));
     }
     return outputFigLines;
@@ -1138,7 +1143,12 @@ const figlet: FigletModule = (() => {
     len = lines.length;
     for (ii = 0; ii < len; ii++) {
       figLines = figLines.concat(
-        generateFigTextLines(lines[ii], figFonts[actualFontName], options),
+        generateFigTextLines(
+          lines[ii],
+          figFonts[actualFontName],
+          options,
+          len > 1,
+        ),
       );
     }
     len = figLines.length;
