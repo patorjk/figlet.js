@@ -467,6 +467,44 @@ describe('figlet', () => {
       });
       expect(trimmed(output)).toEqual(['A  B', 'A  B', 'A  B']);
     });
+
+    it('preserves explicit lines that contain only unsupported glyphs', () => {
+      const layouts = [
+        {},
+        { width: 80, whitespaceBreak: true },
+        { width: 12, whitespaceBreak: false },
+        { verticalLayout: 'full' },
+        { printDirection: 1, width: 80, whitespaceBreak: true },
+      ] as const;
+      const examples = [
+        ['A\nΩ\nB', 'A\n\nB'],
+        ['Ω\nA', '\nA'],
+        ['A\n😀', 'A\n'],
+        ['A\nΩ😀\nB', 'A\n\nB'],
+        ['Ω\n😀', '\n'],
+        ['A\r\nΩ\r\nB', 'A\n\nB'],
+        ['A\rΩ\rB', 'A\n\nB'],
+      ];
+      for (const layout of layouts) {
+        const options = { font: 'CodePointTestNoFallback', ...layout };
+        for (const [input, expected] of examples) {
+          expect(figlet.textSync(input, options)).toBe(figlet.textSync(expected, options));
+        }
+      }
+    });
+
+    it('keeps standalone unsupported text empty without a fallback glyph', () => {
+      expect(figlet.textSync('Ω😀', { font: 'CodePointTestNoFallback' })).toBe('');
+    });
+
+    it('renders known and fallback glyphs on their own lines', () => {
+      expect(trimmed(figlet.textSync('A\n😄\nB', {
+        font: 'CodePointTestNoFallback',
+      }))).toEqual(['A', 'A', 'A', ':-D', ':-D', ':-D', 'B', 'B', 'B']);
+      expect(trimmed(figlet.textSync('A\nΩ\nB', {
+        font: 'CodePointTest',
+      }))).toEqual(['A', 'A', 'A', '???', '???', '???', 'B', 'B', 'B']);
+    });
   });
 
   describe('horizontal smushing rule 4 (opposite pairs)', () => {
